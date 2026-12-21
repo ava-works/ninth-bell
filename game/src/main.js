@@ -675,7 +675,7 @@ function showOverlay(title, bodyHtml, closeLabel, onClose) {
   close.textContent = closeLabel || "Back to the room";
   overlayAction = onClose || null;
   $("overlay").hidden = false;
-  close.focus();
+  close.focus({ preventScroll: true });
 }
 function hideOverlay() {
   $("overlay").hidden = true;
