@@ -1,0 +1,6 @@
+[
+  { "name": "1-observatory.jpg", "query": "?shot=room&room=0&seed=42137" },
+  { "name": "2-dial-of-hours.jpg", "query": "?shot=dials&room=0&seed=42137" },
+  { "name": "3-twelve-chambers.jpg", "query": "?shot=map&seed=42137" },
+  { "name": "4-ninth-bell.jpg", "query": "?shot=bell&seed=42137" }
+]

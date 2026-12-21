@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Bell — 12 Chambers · 36 Locks · 9 Puzzle Types · 4 Modes</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="bellmark" aria-hidden="true">◉</div>
+      <div>
+        <h1>The Ninth Bell</h1>
+        <p>12 chambers · 36 locks · 9 puzzle types · 4 modes</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="hudbox"><span>Chamber</span><strong id="hud-room">1 / 12</strong></div>
+      <div class="hudbox"><span>Time</span><strong id="hud-time">00:00</strong></div>
+      <div class="hudbox"><span>Score</span><strong id="hud-score">0</strong></div>
+      <div class="hudbox"><span>Mode</span><strong id="hud-mode">Standard</strong></div>
+    </div>
+    <nav class="topbtns">
+      <button id="btn-map" type="button">Chambers</button>
+      <button id="btn-hint" type="button">Hint</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <section id="roomwrap" aria-label="Escape room">
+      <canvas id="room" width="960" height="640"></canvas>
+      <div id="roomtitle">
+        <h2 id="room-name">The Observatory</h2>
+        <p id="room-sub">Find the brass key. The stars are counting.</p>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="lockpanel">
+        <h3>The door — three locks</h3>
+        <ol id="locks"></ol>
+        <div id="puzzle" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <section id="bottombar">
+    <section class="panel" id="invpanel">
+      <h3>Inventory <span id="inv-count"></span></h3>
+      <div id="inventory"></div>
+      <p id="inv-hint">Click a found object, then click where it belongs.</p>
+    </section>
+    <section class="panel" id="journalpanel">
+      <h3>Keeper's journal</h3>
+      <div id="journal"></div>
+    </section>
+  </section>
+
+  <footer id="footbar">
+    <span>Click the room to search · Arrow keys move focus · Enter examines · H hint · Esc closes a lock</span>
+    <span id="seedline"></span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Chambers</h2>
+      <div id="overlay-body"></div>
+      <button id="overlay-close" type="button">Back to the room</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
